@@ -1,0 +1,42 @@
+# admin → pd-admin (весь кластер)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: pd-admin-binding
+subjects:
+- kind: ServiceAccount
+  name: admin
+  namespace: pd-users
+roleRef:
+  kind: ClusterRole
+  name: pd-admin
+  apiGroup: rbac.authorization.k8s.io
+---
+# developer → pd-developer (namespace pd-sales)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pd-developer-binding
+  namespace: pd-sales
+subjects:
+- kind: ServiceAccount
+  name: developer
+  namespace: pd-users
+roleRef:
+  kind: Role
+  name: pd-developer
+  apiGroup: rbac.authorization.k8s.io
+---
+# viewer → pd-viewer (весь кластер)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: pd-viewer-binding
+subjects:
+- kind: ServiceAccount
+  name: viewer
+  namespace: pd-users
+roleRef:
+  kind: ClusterRole
+  name: pd-viewer
+  apiGroup: rbac.authorization.k8s.io
